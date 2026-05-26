@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: #ffffff;
+    color: #1d1d1f;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv03";
+  }
+
+  ::selection {
+    background: rgba(60, 139, 60, 0.18);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-3xl border border-ink-quaternary/40 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_28px_-12px_rgba(0,0,0,0.06)];
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-3xl border border-ink-quaternary/30 shadow-[0_2px_4px_rgba(0,0,0,0.04),0_24px_48px_-20px_rgba(0,0,0,0.12)];
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/40;
+  }
+
+  .nav-glass {
+    @apply bg-white/80 backdrop-blur-2xl border-b border-ink-quaternary/30;
+  }
+
+  .stat-value {
+    @apply text-3xl md:text-4xl font-semibold tracking-tightest text-ink-primary tabular-nums whitespace-nowrap;
+  }
+
+  .stat-label {
+    @apply text-xs uppercase tracking-[0.08em] text-ink-tertiary font-medium;
+  }
+
+  .h-display {
+    @apply text-4xl md:text-6xl font-semibold tracking-tightest text-ink-primary;
+  }
+
+  .h-section {
+    @apply text-2xl md:text-3xl font-semibold tracking-tighter text-ink-primary;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .pill-green {
+    @apply bg-rho-ultralight text-rho-dark;
+  }
+
+  .pill-neutral {
+    @apply bg-surface-tertiary text-ink-secondary;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ink-primary text-white text-sm font-medium hover:bg-rho-dark transition-colors;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface-tertiary text-ink-primary text-sm font-medium hover:bg-ink-quaternary/40 transition-colors;
+  }
+
+  .tab {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap;
+  }
+
+  .tab-active {
+    @apply bg-ink-primary text-white;
+  }
+
+  .tab-inactive {
+    @apply text-ink-secondary hover:text-ink-primary hover:bg-surface-tertiary;
+  }
+
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-ink-quaternary/60 to-transparent;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Recharts tooltip override */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+.recharts-default-tooltip {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+  padding: 10px 14px !important;
+}
